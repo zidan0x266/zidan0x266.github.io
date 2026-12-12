@@ -163,8 +163,8 @@
     var owners = {};
     Object.keys(byRepo).forEach(function (full) { owners[full.split("/")[0]] = true; });
     Object.keys(owners).forEach(function (owner) {
-      var kind = owner === "zidan0x266" ? "users" : "orgs";
-      fetch("https://api.github.com/" + kind + "/" + owner + "/repos?per_page=100")
+      // /users/{name}/repos works for both personal accounts and organizations.
+      fetch("https://api.github.com/users/" + owner + "/repos?per_page=100")
         .then(function (r) { return r.ok ? r.json() : []; })
         .then(function (repos) {
           (repos || []).forEach(function (r) {
