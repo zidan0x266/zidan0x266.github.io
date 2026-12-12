@@ -74,7 +74,7 @@ p { margin: 0 0 1rem; }
 .btn {
   display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px;
   border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
-  color: var(--text); text-decoration: none; font-size: .92rem; font-weight: 500;
+  color: var(--text); text-decoration: none; font-family: inherit; font-size: .92rem; font-weight: 500;
   transition: border-color .15s, color .15s, background .15s;
 }
 .btn:hover { border-color: var(--accent); color: var(--accent-ink); }
@@ -261,6 +261,51 @@ a.contact-card:hover { border-color: var(--accent); color: inherit; }
 .contact-card .v { font-weight: 600; word-break: break-word; }
 .contact-card .v.addr { font-weight: 400; font-size: .95rem; line-height: 1.45; }
 
+/* Contact form */
+.contact-layout { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; }
+.contact-side { display: grid; gap: 12px; }
+.contact-side .contact-card { padding: 14px 16px; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
+.form-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 22px; box-shadow: var(--shadow);
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.field label { font-weight: 600; font-size: .92rem; }
+.field .req { color: var(--accent); }
+.field .opt { font-weight: 400; color: var(--faint); font-size: .85em; margin-left: 4px; }
+.field input, .field select, .field textarea {
+  font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 9px 12px; width: 100%; min-width: 0;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field textarea { resize: vertical; min-height: 130px; line-height: 1.5; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.field .invalid, .field [aria-invalid="true"] { border-color: #d1242f; }
+.field-error { color: #d1242f; font-size: .85rem; }
+:root[data-theme="dark"] .field-error { color: #ff7b72; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .field-error { color: #ff7b72; } }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.form-actions .submit { padding: 9px 20px; font-size: 1rem; cursor: pointer; }
+.form-actions .submit[disabled] { opacity: .65; cursor: progress; }
+.form-note { font-size: .85rem; color: var(--faint); }
+.form-status { margin: 12px 0 0; font-size: .95rem; }
+.form-status:empty { display: none; }
+.form-status.error {
+  padding: 10px 12px; border-radius: 10px; border: 1px solid #d1242f55;
+  background: color-mix(in srgb, #d1242f 9%, transparent);
+}
+.form-done { text-align: center; padding: 26px 10px; }
+.form-done .done-icon {
+  width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent-ink); font-size: 26px; font-weight: 700;
+}
+.form-done h3 { font-size: 1.3rem; margin-bottom: .4rem; }
+
 /* ---------- Lightbox ---------- */
 dialog.lightbox {
   border: 0; padding: 0; background: transparent; max-width: min(1200px, 94vw); max-height: 92vh;
@@ -282,6 +327,7 @@ footer b { color: var(--accent-ink); }
 @media (max-width: 860px) {
   .highlight { grid-template-columns: 1fr; gap: 16px; }
   .contact-grid { grid-template-columns: 1fr 1fr; }
+  .contact-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   body { font-size: 16px; }
@@ -291,7 +337,9 @@ footer b { color: var(--accent-ink); }
   .hero img.avatar { width: 104px; height: 104px; }
   .hero h1 { font-size: 2.1rem; }
   .stats { grid-template-columns: 1fr 1fr; }
-  .two-col, .tools-grid, .repo-grid, .contact-grid { grid-template-columns: 1fr; }
+  .two-col, .tools-grid, .repo-grid, .contact-grid, .field-row { grid-template-columns: 1fr; }
+  .field-row { gap: 0; }
+  .form-card { padding: 16px; }
   .skills { grid-template-columns: 1fr; gap: 2px; }
   .skills dd { margin-bottom: 10px; }
   .year-group { grid-template-columns: 1fr; gap: 6px; }

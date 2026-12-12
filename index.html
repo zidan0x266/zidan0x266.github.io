@@ -75,7 +75,7 @@
           <a class="btn" href="https://scholar.google.com/citations?user=-5iNFrMAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg><use href="#i-scholar"/></svg>Google Scholar</a>
           <a class="btn" href="https://orcid.org/0000-0002-6909-8742" target="_blank" rel="noopener"><svg><use href="#i-orcid"/></svg>ORCID</a>
           <a class="btn" href="https://github.com/zidan0x266" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
-          <a class="btn" href="#contact" data-email="zhangzidan|gmail.com"><svg><use href="#i-mail"/></svg>Email</a>
+          <a class="btn" href="#contact" data-goto="contact"><svg><use href="#i-mail"/></svg>Contact me</a>
         </nav>
       </div>
     </div>
@@ -362,32 +362,72 @@
   <!-- ============================ CONTACT ============================ -->
   <section class="panel" id="p-contact" data-name="contact" role="tabpanel" aria-labelledby="tab-contact">
     <h2>Contact</h2>
-    <p class="lead">For questions about my work, collaborations or opportunities, email is the best way to reach me.</p>
-    <div class="contact-grid">
-      <a class="contact-card" href="#" data-email="zhangzidan|gmail.com">
-        <span class="ico"><svg><use href="#i-mail"/></svg></span>
-        <span><span class="k">Email</span><br><span class="v email-text">zhangzidan [at] gmail [dot] com</span></span>
-      </a>
-      <div class="contact-card">
-        <span class="ico"><svg><use href="#i-pin"/></svg></span>
-        <span><span class="k">Office</span><br><span class="v addr">McKetta Department of Chemical Engineering<br>The University of Texas at Austin<br>200 E Dean Keeton St., Stop C0400<br>Austin, TX 78712, USA</span></span>
+    <p class="lead">Questions about my work, collaborations or opportunities? Leave your name, email and a short message, and I will get back to you by email.</p>
+    <div class="contact-layout">
+
+      <div class="form-card">
+        <!-- Submissions go to my Google Form: data-gform is its formResponse URL, data-gfields maps fields to entry ids. -->
+        <form id="contact-form" novalidate
+          data-gform="https://docs.google.com/forms/d/e/1FAIpQLSeFK23wXqKLvp6RVdElykXB1Bcm7wNryGAhKgWhvQeemsxrvw/formResponse"
+          data-gfields='{"name":"entry.1312298549","email":"entry.256739161","topic":"entry.1332242302","message":"entry.553607395"}'>
+          <div class="field-row">
+            <div class="field">
+              <label for="cf-name">Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120">
+            </div>
+            <div class="field">
+              <label for="cf-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cf-topic">Reason for contact</label>
+            <select id="cf-topic" name="topic">
+              <option>General Inquiry</option>
+              <option>Collaboration</option>
+              <option>Project Proposal</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-message">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="5000"></textarea>
+          </div>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-actions">
+            <button class="btn primary submit" type="submit">Send message</button>
+            <span class="form-note">Your details are used only to reply to you.</span>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="form-done" hidden>
+          <div class="done-icon" aria-hidden="true">✓</div>
+          <h3>Thank you<span class="done-name"></span>!</h3>
+          <p>Your message is on its way. I will reply to <b class="done-email"></b>.</p>
+          <button class="btn" type="button" id="cf-again">Send another message</button>
+        </div>
       </div>
-      <a class="contact-card" href="https://sites.utexas.edu/ganesan/" target="_blank" rel="noopener">
-        <span class="ico"><svg><use href="#i-group"/></svg></span>
-        <span><span class="k">Research group</span><br><span class="v">Ganesan Group, UT Austin</span></span>
-      </a>
-      <a class="contact-card" href="https://scholar.google.com/citations?user=-5iNFrMAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-        <span class="ico"><svg><use href="#i-scholar"/></svg></span>
-        <span><span class="k">Google Scholar</span><br><span class="v">Zidan Zhang</span></span>
-      </a>
-      <a class="contact-card" href="https://orcid.org/0000-0002-6909-8742" target="_blank" rel="noopener">
-        <span class="ico"><svg><use href="#i-orcid"/></svg></span>
-        <span><span class="k">ORCID</span><br><span class="v">0000-0002-6909-8742</span></span>
-      </a>
-      <a class="contact-card" href="https://github.com/zidan0x266" target="_blank" rel="noopener">
-        <span class="ico"><svg><use href="#i-github"/></svg></span>
-        <span><span class="k">GitHub</span><br><span class="v">@zidan0x266</span></span>
-      </a>
+
+      <div class="contact-side">
+        <a class="contact-card" href="#" data-email="zhangzidan|gmail.com">
+          <span class="ico"><svg><use href="#i-mail"/></svg></span>
+          <span><span class="k">Email</span><br><span class="v email-text">zhangzidan [at] gmail [dot] com</span></span>
+        </a>
+        <div class="contact-card">
+          <span class="ico"><svg><use href="#i-pin"/></svg></span>
+          <span><span class="k">Office</span><br><span class="v addr">McKetta Department of Chemical Engineering<br>The University of Texas at Austin<br>200 E Dean Keeton St., Stop C0400<br>Austin, TX 78712, USA</span></span>
+        </div>
+        <a class="contact-card" href="https://sites.utexas.edu/ganesan/" target="_blank" rel="noopener">
+          <span class="ico"><svg><use href="#i-group"/></svg></span>
+          <span><span class="k">Research group</span><br><span class="v">Ganesan Group, UT Austin</span></span>
+        </a>
+        <div class="profile-links">
+          <a class="btn" href="https://scholar.google.com/citations?user=-5iNFrMAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg><use href="#i-scholar"/></svg>Scholar</a>
+          <a class="btn" href="https://orcid.org/0000-0002-6909-8742" target="_blank" rel="noopener"><svg><use href="#i-orcid"/></svg>ORCID</a>
+          <a class="btn" href="https://github.com/zidan0x266" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
+        </div>
+      </div>
+
     </div>
   </section>
 </main>

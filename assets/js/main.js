@@ -204,6 +204,129 @@
     if (label) label.textContent = addr;
   });
 
+  /* ---------------- Contact form (answers go to a Google Form) ----------------
+     data-gform    = the form's ".../formResponse" URL
+     data-gfields  = JSON map from our field names to Google's "entry.NNN" ids     */
+  var cform = document.getElementById("contact-form");
+  if (cform) {
+    var gformUrl = (cform.getAttribute("data-gform") || "").trim();
+    var gfields = {};
+    try { gfields = JSON.parse(cform.getAttribute("data-gfields") || "{}"); } catch (e) { gfields = {}; }
+    var card = cform.parentNode;
+    var done = card.querySelector(".form-done");
+    var statusEl = cform.querySelector(".form-status");
+    var submitBtn = cform.querySelector(".submit");
+    var openedAt = Date.now();
+    var mailEl = document.querySelector("[data-email]");
+    var myEmail = mailEl ? mailEl.getAttribute("data-email").replace("|", "@") : "";
+    var MESSAGES = {
+      name: { valueMissing: "Please enter your name." },
+      email: { valueMissing: "Please enter your email address.", typeMismatch: "Please enter a valid email address." },
+      message: { valueMissing: "Please write a short message.", tooShort: "Please write at least 10 characters." }
+    };
+
+    function fieldError(input, msg) {
+      var holder = input.parentNode;
+      var err = holder.querySelector(".field-error");
+      if (!msg) {
+        input.removeAttribute("aria-invalid");
+        if (err) err.remove();
+        return;
+      }
+      if (!err) {
+        err = document.createElement("span");
+        err.className = "field-error";
+        err.id = input.id + "-error";
+        holder.appendChild(err);
+      }
+      err.textContent = msg;
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", err.id);
+    }
+    function validate() {
+      var first = null;
+      Object.keys(MESSAGES).forEach(function (name) {
+        var input = cform.elements[name];
+        input.value = input.value.replace(/^\s+|\s+$/g, "") === "" ? "" : input.value;
+        var v = input.validity, msg = "";
+        if (!v.valid) {
+          for (var k in MESSAGES[name]) if (v[k]) { msg = MESSAGES[name][k]; break; }
+          msg = msg || input.validationMessage;
+        }
+        fieldError(input, msg);
+        if (msg && !first) first = input;
+      });
+      return first;
+    }
+    function setStatus(html, isError) {
+      statusEl.innerHTML = html;
+      statusEl.className = "form-status" + (isError ? " error" : "");
+    }
+    function fallback() {
+      return myEmail ? ' You can also email me directly at <a href="mailto:' + myEmail + '">' + myEmail + "</a>." : "";
+    }
+    function showDone(name, email) {
+      card.querySelector(".done-name").textContent = name ? ", " + name.split(" ")[0] : "";
+      card.querySelector(".done-email").textContent = email;
+      cform.hidden = true;
+      done.hidden = false;
+      done.querySelector("button").focus();
+    }
+
+    cform.addEventListener("input", function (e) {
+      if (e.target.getAttribute("aria-invalid") === "true" && e.target.validity.valid) fieldError(e.target, "");
+    });
+    document.getElementById("cf-again").addEventListener("click", function () {
+      cform.reset();
+      setStatus("");
+      done.hidden = true;
+      cform.hidden = false;
+      openedAt = Date.now();
+      cform.elements.name.focus();
+    });
+
+    cform.addEventListener("submit", function (e) {
+      e.preventDefault();
+      setStatus("");
+      var bad = validate();
+      if (bad) { bad.focus(); return; }
+
+      var f = cform.elements;
+      var name = f.name.value.trim(), email = f.email.value.trim();
+      // Bots tick the hidden box or submit instantly; pretend success and send nothing.
+      if (f.botcheck.checked || Date.now() - openedAt < 3000) { showDone(name, email); return; }
+      if (!gformUrl || !gfields.name) {
+        setStatus("The contact form is not connected yet." + fallback(), true);
+        return;
+      }
+
+      var values = {
+        name: name,
+        email: email,
+        topic: f.topic.value,
+        message: f.message.value.trim()
+      };
+      var body = new URLSearchParams();
+      Object.keys(gfields).forEach(function (k) {
+        if (values[k]) body.append(gfields[k], values[k]);
+      });
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+      // Google Forms does not allow reading the reply from another site ("no-cors"),
+      // so a completed request counts as sent; only a network failure is an error.
+      fetch(gformUrl, { method: "POST", mode: "no-cors", body: body })
+        .then(function () { showDone(name, email); cform.reset(); })
+        .catch(function () {
+          setStatus("Sorry, your message could not be sent. Please check your connection and try again." + fallback(), true);
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send message";
+        });
+    });
+  }
+
   /* ---------------- Boot ---------------- */
   setCounts();
   renderPubs();
