@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Regenerate data/publications.js from the Awesome-CV publications.tex.
+
+Usage (from the repo root):
+    python3 tools/build_publications.py [path/to/publications.tex]
+
+Default input is ../Awesome/cv/publications.tex (the CV folder next to this repo).
+Commented-out \\item lines (starting with %) are skipped, so whatever you hide in
+the CV is hidden on the website too.
+"""
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_TEX = ROOT.parent / "Awesome" / "cv" / "publications.tex"
+OUT = ROOT / "data" / "publications.js"
+
+HREF_RE = re.compile(r"\\href\{([^}]*)\}\{\\textit\{\\color\{[^}]*\}\s*([^}]*)\}\}")
+INITIAL_RE = re.compile(r"^[A-Z](\.?-?[A-Z])*$")  # K / F.J / Zi-D style initials
+
+
+def latex_to_html(s: str) -> str:
+    s = s.replace("\ufb00", "ff").replace("\ufb01", "fi").replace("\ufb02", "fl")
+    s = re.sub(r"\$\^\{\\?([*#])\}\$", r"<sup>\1</sup>", s)
+    s = re.sub(r"\$_\{([^}]*)\}\$", r"<sub>\1</sub>", s)
+    s = s.replace(r"$\beta$", "β").replace(r"$\alpha$", "α").replace(r"$\Delta$", "Δ")
+    accents = {'"': "\u0308", "'": "\u0301", "`": "\u0300", "^": "\u0302", "~": "\u0303"}
+    s = re.sub(r"\\([\"'`^~])\{?([A-Za-z])\}?",
+               lambda m: (m.group(2) + accents[m.group(1)]), s)
+    s = s.replace(r"\&", "&amp;").replace(r"\#", "#").replace(r"\%", "%")
+    # \textbf{...} -> <b>...</b>  (contents may contain <sup> from above)
+    s = re.sub(r"\\textbf\{([^{}]*)\}", r"<b>\1</b>", s)
+    s = re.sub(r"\\textit\{([^{}]*)\}", r"<i>\1</i>", s)
+    s = s.replace("{", "").replace("}", "").replace("~", " ")
+    s = re.sub(r"\s+", " ", s).strip()
+    import unicodedata
+    return unicodedata.normalize("NFC", s)
+
+
+def split_authors_title(pre: str):
+    plain_positions = [m.start() for m in re.finditer(r"\. ", pre)]
+    for pos in plain_positions:
+        before = re.sub(r"<[^>]+>", "", pre[:pos]).rstrip("*#")
+        token = before.split()[-1] if before.split() else ""
+        if INITIAL_RE.match(token):
+            continue
+        return pre[:pos].strip(), pre[pos + 2:].strip()
+    return "", pre.strip()
+
+
+def parse(tex_path: Path):
+    lines = [ln for ln in tex_path.read_text(encoding="utf-8").splitlines()
+             if not ln.lstrip().startswith("%")]
+    text = "\n".join(lines)
+
+    # Mark section boundaries so each item knows which list it came from.
+    text = re.sub(r"\{First Author[^}]*\}", "\n@@SECTION first@@\n", text)
+    text = re.sub(r"\{Contributed\}", "\n@@SECTION contributed@@\n", text)
+
+    pubs, section = [], "first"
+    chunks = re.split(r"(@@SECTION \w+@@|\\item\b|\\end\{enumerate\})", text)
+    i = 0
+    while i < len(chunks):
+        c = chunks[i]
+        if c.startswith("@@SECTION"):
+            section = c.split()[1].rstrip("@")
+        elif c == r"\item":
+            body = chunks[i + 1] if i + 1 < len(chunks) else ""
+            pub = parse_item(body, section)
+            if pub:
+                pubs.append(pub)
+            i += 1
+        i += 1
+    return pubs
+
+
+def parse_item(body: str, section: str):
+    body = " ".join(body.split())
+    m = HREF_RE.search(body)
+    if not m:
+        print(f"  ! skipped (no \\href found): {body[:80]}…", file=sys.stderr)
+        return None
+    url, journal = m.group(1).strip(), m.group(2).strip()
+    if not url.startswith("http"):
+        fixed = "https://doi.org/" + url.removeprefix("doi:")
+        print(f"  ! link without https://doi.org/ prefix fixed: {url} -> {fixed}"
+              f"  (fix it in the CV too)", file=sys.stderr)
+        url = fixed
+
+    pre = latex_to_html(body[: m.start()])
+    post = latex_to_html(body[m.end():]).lstrip(", ").strip()
+
+    note = ""
+    nm = re.search(r"\(([^()]*)\)\s*$", post)
+    if nm:
+        note = nm.group(1).strip()
+        post = post[: nm.start()].strip()
+    post = post.rstrip(" .")
+
+    ym = re.search(r"\b(19|20)\d{2}\b", post)
+    year = int(ym.group(0)) if ym else 0
+    details = post[ym.end():].lstrip(", ").strip() if ym else post
+
+    authors, title = split_authors_title(pre)
+    title = title.rstrip(" .,")
+    bold = re.search(r"<b>(.*?)</b>", authors)
+    bold_txt = bold.group(1) if bold else ""
+
+    return {
+        "title": title,
+        "authors": authors,
+        "journal": latex_to_html(journal),
+        "year": year,
+        "details": details,
+        "url": url,
+        "note": note,
+        "first": section == "first",
+        "coFirst": "#" in bold_txt or "#" in note,
+        "corresponding": "*" in bold_txt or "corresponding" in note.lower()
+                         or bool(re.search(r"</b>\*", authors)),
+        "leadAuthor": authors.startswith("<b>"),
+    }
+
+
+def main():
+    tex = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_TEX
+    if not tex.exists():
+        sys.exit(f"Cannot find {tex}. Pass the path to publications.tex as an argument.")
+    pubs = parse(tex)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    header = (f"// Generated by tools/build_publications.py from {tex.name} on {date.today()}.\n"
+              "// Do not edit by hand: edit the CV and re-run the script.\n")
+    OUT.write_text(header + "window.SITE_PUBLICATIONS = "
+                   + json.dumps(pubs, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    n_first = sum(p["first"] for p in pubs)
+    print(f"Wrote {len(pubs)} publications ({n_first} first/co-first/corresponding, "
+          f"{len(pubs) - n_first} co-authored) to {OUT.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
