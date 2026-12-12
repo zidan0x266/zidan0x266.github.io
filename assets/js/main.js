@@ -27,6 +27,7 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
   var names = panels.map(function (p) { return p.getAttribute("data-name"); });
+  var BASE_TITLE = document.title;   // full title from <title>, used on the default tab
 
   function show(name, focus) {
     if (names.indexOf(name) === -1) name = names[0];
@@ -37,7 +38,7 @@
       t.tabIndex = on ? 0 : -1;
       if (on && t.scrollIntoView && focus !== "none") t.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
-    document.title = (name === names[0] ? "" : cap(name) + " · ") + "Zidan Zhang";
+    document.title = name === names[0] ? BASE_TITLE : cap(name) + " · Zidan Zhang";
     if (name === "code") loadRepoStats();
   }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
