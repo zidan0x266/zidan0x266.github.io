@@ -99,18 +99,23 @@
     return html.replace(/(^|>)([^<]+)(?=<|$)/g, function (m, a, text) { return a + text.replace(re, "<mark>$1</mark>"); });
   }
 
-  function pubItem(p, q, withSummary) {
-    var badges = p.preprint ? '<span class="badge alt">Preprint</span>' : "";
-    if (p.coFirst) badges += '<span class="badge">Co-first</span>';
-    else if (p.leadAuthor) badges += '<span class="badge">First author</span>';
-    if (p.corresponding) badges += '<span class="badge">Corresponding</span>';
+  // latest = true for the About tab's "Latest publications": adds the introduction and drops the
+  // authorship tags (the author list already shows the first author).
+  function pubItem(p, q, latest) {
+    var badges = "";
+    if (!latest) {
+      if (p.preprint) badges += '<span class="badge alt">Preprint</span>';
+      if (p.coFirst) badges += '<span class="badge">Co-first</span>';
+      else if (p.leadAuthor) badges += '<span class="badge">First author</span>';
+      if (p.corresponding) badges += '<span class="badge">Corresponding</span>';
+    }
     return '<li class="pub">' +
       '<div class="title"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + highlight(p.title, q) + "</a>" + badges + "</div>" +
       '<div class="authors">' + highlight(p.authors, q) + "</div>" +
       '<div class="venue"><i>' + highlight(p.journal, q) + "</i>, " + p.year + (p.details ? ", " + p.details : "") +
       (p.citedBy ? ' <a class="cites" href="' + esc(p.citedByUrl || p.url) + '" target="_blank" rel="noopener">Cited by ' + p.citedBy + "</a>" : "") +
       "</div>" +
-      (withSummary && p.summary ? '<p class="pub-summary">' + p.summary + "</p>" : "") +
+      (latest && p.summary ? '<p class="pub-summary">' + p.summary + "</p>" : "") +
       "</li>";
   }
 
