@@ -189,6 +189,7 @@ def build():
     fixes = {k.lower(): v for k, v in ov.get("fix", {}).items() if not k.startswith("_")}
     excl_titles = [e.lower() for e in ov.get("exclude", []) if not e.startswith("_help")]
     excl_authors = ov.get("exclude_authors", [])
+    summaries = {k.lower(): v for k, v in ov.get("summary", {}).items() if not k.startswith("_")}
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
 
     print("Reading Google Scholar…")
@@ -263,6 +264,7 @@ def build():
             "leadAuthor": lead,
             "coFirst": "coFirst" in r_roles,
             "corresponding": "corresponding" in r_roles,
+            "summary": summaries.get(doi.lower(), ""),
         })
 
     # Preprints that also appear as a published paper are duplicates.
@@ -282,6 +284,12 @@ def build():
         "window.SITE_PUBLICATIONS = " + json.dumps(final, ensure_ascii=False, indent=1) + ";\n",
         encoding="utf-8")
 
+    newest_first = sorted((p for p in final if not p["preprint"] and (p["leadAuthor"] or p["coFirst"])),
+                          key=lambda p: -p["year"])[:2]   # sorted() is stable: Scholar's date order breaks ties
+    for p in newest_first:
+        if not p["summary"]:
+            print(f"  ! shown on the About tab without an introduction; add one under 'summary' in "
+                  f"tools/scholar_overrides.json for {p['doi'] or 'this paper'}: {text(p['title'])[:70]}")
     n_first = sum(p["first"] for p in final)
     no_doi = [text(p["title"]) for p in final if not p["doi"]]
     print(f"Wrote {len(final)} publications ({n_first} first/co-first/corresponding, "

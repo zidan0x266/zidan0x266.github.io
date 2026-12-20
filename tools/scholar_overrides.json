@@ -26,6 +26,12 @@
     }
   },
 
+  "summary": {
+    "_help": "Short introductions (1-2 sentences, simple HTML like <sub> allowed), keyed by DOI. Shown on the About tab for the two newest first-author papers; the updater reminds you when one is missing.",
+    "10.1016/j.memsci.2026.126470": "Molecular simulations of four 6FDA-CARDO polyimides that differ only in one substituent show that CO<sub>2</sub>/CH<sub>4</sub> selectivity is set by free-volume-controlled size sieving, while H<sub>2</sub>S's strong affinity for the polymer slows its diffusion and cancels out its higher solubility. The results give molecular design rules for membranes that treat sour natural gas.",
+    "10.1021/acs.macromol.5c01715": "Coarse-grained simulations compare monodisperse end-linked networks with polydisperse polymerized ones. In both, fracture starts at the strands with the highest geodesic edge betweenness centrality, whatever their length. The classical affine and Lake–Thomas models work for monodisperse networks once topology is resolved, but fail for polydisperse ones."
+  },
+
   "exclude_authors": [
     "Jing Li"
   ],

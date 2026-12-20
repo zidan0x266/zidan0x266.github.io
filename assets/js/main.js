@@ -99,7 +99,7 @@
     return html.replace(/(^|>)([^<]+)(?=<|$)/g, function (m, a, text) { return a + text.replace(re, "<mark>$1</mark>"); });
   }
 
-  function pubItem(p, q) {
+  function pubItem(p, q, withSummary) {
     var badges = p.preprint ? '<span class="badge alt">Preprint</span>' : "";
     if (p.coFirst) badges += '<span class="badge">Co-first</span>';
     else if (p.leadAuthor) badges += '<span class="badge">First author</span>';
@@ -109,7 +109,20 @@
       '<div class="authors">' + highlight(p.authors, q) + "</div>" +
       '<div class="venue"><i>' + highlight(p.journal, q) + "</i>, " + p.year + (p.details ? ", " + p.details : "") +
       (p.citedBy ? ' <a class="cites" href="' + esc(p.citedByUrl || p.url) + '" target="_blank" rel="noopener">Cited by ' + p.citedBy + "</a>" : "") +
-      "</div></li>";
+      "</div>" +
+      (withSummary && p.summary ? '<p class="pub-summary">' + p.summary + "</p>" : "") +
+      "</li>";
+  }
+
+  // About tab: the two newest first-author (or co-first) papers, preprints left out, with their introductions.
+  function renderLatest() {
+    var el = document.getElementById("latest-pubs");
+    if (!el) return;
+    var latest = PUBS.filter(function (p) { return !p.preprint && (p.leadAuthor || p.coFirst); })
+      .sort(function (a, b) { return (b.year - a.year) || (a._i - b._i); })
+      .slice(0, 2);
+    el.innerHTML = latest.map(function (p) { return pubItem(p, "", true); }).join("");
+    if (!latest.length) el.parentNode.hidden = true;
   }
 
   function renderPubs() {
@@ -355,6 +368,7 @@
 
   /* ---------------- Boot ---------------- */
   setCounts();
+  renderLatest();
   renderPubs();
   show(current(), "none");
   var yr = document.getElementById("year");

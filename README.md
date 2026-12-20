@@ -23,6 +23,8 @@ Plain HTML, CSS and JavaScript: no build step, no Jekyll.
   `data/publications.js` (and `tools/crossref-cache.json`). The script prints what it left out and why.
 - **Corrections** (a co-first or corresponding mark, a wrong DOI, a paper or co-author to exclude):
   edit `tools/scholar_overrides.json` and run the script again.
+- **Latest publications** (About tab): shows the two newest first-author papers automatically. Their short
+  introductions live under `summary` in `tools/scholar_overrides.json`; the updater warns when one is missing.
 - **CV and résumé PDFs:** after updating from Scholar, run `python3 tools/build_cv_from_scholar.py`. It rewrites
   `Awesome/cv/publications.tex` and `Awesome/resume/publications.tex`, then builds `Awesome/cv.pdf`, `Awesome/resume.pdf`
   and the public CV in `assets/`. The résumé is built only locally and is not published. Edit its text in `Awesome/resume/*.tex`.

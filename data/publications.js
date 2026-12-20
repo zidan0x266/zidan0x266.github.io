@@ -16,6 +16,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -32,6 +33,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "Molecular simulations of four 6FDA-CARDO polyimides that differ only in one substituent show that CO<sub>2</sub>/CH<sub>4</sub> selectivity is set by free-volume-controlled size sieving, while H<sub>2</sub>S's strong affinity for the polymer slows its diffusion and cancels out its higher solubility. The results give molecular design rules for membranes that treat sour natural gas.",
   "first": true
  },
  {
@@ -48,6 +50,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -64,6 +67,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -80,6 +84,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -96,6 +101,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "Coarse-grained simulations compare monodisperse end-linked networks with polydisperse polymerized ones. In both, fracture starts at the strands with the highest geodesic edge betweenness centrality, whatever their length. The classical affine and Lake–Thomas models work for monodisperse networks once topology is resolved, but fail for polydisperse ones.",
   "first": true
  },
  {
@@ -112,6 +118,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -128,6 +135,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -144,6 +152,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -160,6 +169,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -176,6 +186,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -192,6 +203,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -208,6 +220,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -224,6 +237,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -240,6 +254,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -256,6 +271,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -272,6 +288,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -288,6 +305,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -304,6 +322,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -320,6 +339,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -336,6 +356,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -352,6 +373,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -368,6 +390,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -384,6 +407,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -400,6 +424,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": true,
+  "summary": "",
   "first": true
  },
  {
@@ -416,6 +441,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -432,6 +458,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -448,6 +475,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -464,6 +492,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -480,6 +509,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -496,6 +526,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -512,6 +543,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -528,6 +560,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -544,6 +577,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -560,6 +594,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -576,6 +611,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -592,6 +628,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -608,6 +645,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -624,6 +662,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -640,6 +679,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -656,6 +696,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -672,6 +713,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -688,6 +730,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -704,6 +747,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -720,6 +764,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": true,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -736,6 +781,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -752,6 +798,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -768,6 +815,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -784,6 +832,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -800,6 +849,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -816,6 +866,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -832,6 +883,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -848,6 +900,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -864,6 +917,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -880,6 +934,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -896,6 +951,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": true,
+  "summary": "",
   "first": true
  },
  {
@@ -912,6 +968,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -928,6 +985,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -944,6 +1002,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -960,6 +1019,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -976,6 +1036,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -992,6 +1053,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -1008,6 +1070,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -1024,6 +1087,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -1040,6 +1104,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -1056,6 +1121,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -1072,6 +1138,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  },
  {
@@ -1088,6 +1155,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -1104,6 +1172,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -1120,6 +1189,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": false,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": false
  },
  {
@@ -1136,6 +1206,7 @@ window.SITE_PUBLICATIONS = [
   "leadAuthor": true,
   "coFirst": false,
   "corresponding": false,
+  "summary": "",
   "first": true
  }
 ];
