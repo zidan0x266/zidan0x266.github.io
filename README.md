@@ -10,9 +10,10 @@ Plain HTML, CSS and JavaScript: no build step, no Jekyll.
 | `assets/css/style.css` | Styles (colors are variables at the top; dark mode included) |
 | `assets/js/main.js` | Tabs, publication search/filter, figure zoom, theme toggle |
 | `assets/img/` | Photo and research figures |
-| `assets/Zidan_Zhang_CV.pdf` | Public CV (no phone number or referee contacts) |
+| `assets/Zidan_Zhang_CV.pdf`, `assets/Zidan_Zhang_Resume.pdf` | Public CV and 2-page résumé (no phone number or referee contacts) |
 | `tools/update_from_scholar.py` | Rebuilds `data/publications.js` from Google Scholar, with DOIs and full author lists from Crossref |
 | `tools/scholar_overrides.json` | Hand corrections: co-first/corresponding marks, forced DOIs, excluded papers or co-authors |
+| `tools/build_cv_from_scholar.py` | Writes the CV and résumé publication lists in `../Awesome` from the Scholar data and builds all four PDFs |
 | `tools/crossref-cache.json` | Cache of Crossref lookups, so re-runs are fast and stable |
 | `tools/contact-form-notify.gs` | Google Apps Script for the contact Google Form: emails each response in full, with Reply-To set to the sender |
 
@@ -22,7 +23,9 @@ Plain HTML, CSS and JavaScript: no build step, no Jekyll.
   `data/publications.js` (and `tools/crossref-cache.json`). The script prints what it left out and why.
 - **Corrections** (a co-first or corresponding mark, a wrong DOI, a paper or co-author to exclude):
   edit `tools/scholar_overrides.json` and run the script again.
-- **CV PDF:** replace `assets/Zidan_Zhang_CV.pdf`.
+- **CV and résumé PDFs:** after updating from Scholar, run `python3 tools/build_cv_from_scholar.py`. It rewrites
+  `Awesome/cv/publications.tex` and `Awesome/resume/publications.tex`, then builds `Awesome/cv.pdf`, `Awesome/resume.pdf`
+  and the public copies in `assets/`. Edit the résumé text in `Awesome/resume/*.tex`.
 - **Text or figures:** edit `index.html`; put new images in `assets/img/research/`.
 - **Contact form:** the Contact tab posts to a Google Form (URL and `entry.*` ids on `#contact-form` in `index.html`).
   If you change the form's questions or the "Reason for Contact" choices, update those ids/options to match.
