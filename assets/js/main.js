@@ -112,17 +112,6 @@
       "</div></li>";
   }
 
-  // About tab: the two newest first-author (or co-first) papers, preprints left out, in Scholar's date order.
-  function renderLatest() {
-    var el = document.getElementById("latest-pubs");
-    if (!el) return;
-    var latest = PUBS.filter(function (p) { return !p.preprint && (p.leadAuthor || p.coFirst); })
-      .sort(function (a, b) { return (b.year - a.year) || (a._i - b._i); })
-      .slice(0, 2);
-    el.innerHTML = latest.map(function (p) { return pubItem(p, ""); }).join("");
-    if (!latest.length) el.parentNode.hidden = true;
-  }
-
   function renderPubs() {
     if (!listEl) return;
     var q = (searchEl && searchEl.value || "").trim();
@@ -366,7 +355,6 @@
 
   /* ---------------- Boot ---------------- */
   setCounts();
-  renderLatest();
   renderPubs();
   show(current(), "none");
   var yr = document.getElementById("year");
