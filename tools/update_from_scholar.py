@@ -163,7 +163,8 @@ def is_me(given, family):
 
 
 def full_name(a):
-    return " ".join(x for x in (a.get("given"), a.get("family")) if x).strip() or a.get("name", "")
+    # Crossref sometimes sends names and journal titles already HTML-encoded ("&amp;"): decode once.
+    return html.unescape(" ".join(x for x in (a.get("given"), a.get("family")) if x).strip() or a.get("name", ""))
 
 
 def names_match(a, wanted):
@@ -234,6 +235,7 @@ def build():
             lead = fix["authors"][0] == fix.get("me")
         title = fix.get("title") or clean_title(((cr or {}).get("title") or [None])[0]) or esc(row["title"])
         journal = ((cr or {}).get("container-title") or [None])[0]
+        journal = html.unescape(journal) if journal else journal
         if journal and cr:
             vol, iss = cr.get("volume"), cr.get("issue")
             pages = (cr.get("page") or cr.get("article-number") or "").replace("-", "–")
