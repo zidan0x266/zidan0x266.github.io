@@ -1,0 +1,36 @@
+{
+  "_help": "Hand corrections for tools/update_from_scholar.py. Keys under 'doi', 'title' and 'exclude' match a Scholar title (case-insensitive substring).",
+
+  "roles": {
+    "_help": "Authorship marks Scholar cannot know: DOI -> list of 'coFirst' / 'corresponding'. First authorship is detected automatically.",
+    "10.1016/j.seppur.2023.125597": ["corresponding"],
+    "10.1002/aic.17213": ["coFirst"],
+    "10.1002/adts.201800102": ["corresponding"]
+  },
+
+  "doi": {
+    "_help": "Force the DOI for a Scholar entry when the Crossref title search cannot find it.",
+    "超支化聚合反应的多尺度模拟": "10.11777/j.issn1000-3304.2016.16054",
+    "supramolecular polymerization of triphenylamine": "10.1002/anie.9255683",
+    "gas-conditioned message passing graph neural network": "10.26434/chemrxiv.15010381/v2"
+  },
+
+  "fix": {
+    "_help": "Replace what Scholar/Crossref give for a paper, keyed by DOI: title, authors (list), me (your name as written in authors), journal, details.",
+    "10.11777/j.issn1000-3304.2016.16054": {
+      "title": "Multiscale Simulation of Hyperbranched Polymerization",
+      "authors": ["Zidan Zhang", "Xuehao He"],
+      "me": "Zidan Zhang",
+      "journal": "Acta Polymerica Sinica (高分子学报)",
+      "details": "(8), 992–1001"
+    }
+  },
+
+  "exclude_authors": [
+    "Jing Li"
+  ],
+
+  "exclude": [
+    "_help: Scholar entries to leave off the site (title substrings). Preprints of a published paper are dropped automatically."
+  ]
+}

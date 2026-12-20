@@ -104,12 +104,12 @@
     <p>Before joining UT Austin in 2018, I was a postdoctoral researcher at KU Leuven in Belgium. I received my B.S., M.S. and Ph.D. from Tianjin University.</p>
 
     <div class="stats">
-      <div class="stat"><b data-count="all">69</b><span>Publications</span></div>
-      <div class="stat"><b data-count="first">18</b><span>First / corresponding author</span></div>
-      <div class="stat"><b>1,570</b><span>Citations</span></div>
-      <div class="stat"><b>24</b><span>h-index</span></div>
+      <div class="stat"><b data-count="all">71</b><span>Publications</span></div>
+      <div class="stat"><b data-count="first">19</b><span>First / corresponding author</span></div>
+      <div class="stat"><b data-scholar="citations">1,570</b><span>Citations</span></div>
+      <div class="stat"><b data-scholar="hIndex">24</b><span>h-index</span></div>
     </div>
-    <p class="stats-note">Citations and h-index from <a href="https://scholar.google.com/citations?user=-5iNFrMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>, December 2026.</p>
+    <p class="stats-note">Citations and h-index from <a href="https://scholar.google.com/citations?user=-5iNFrMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>, <span data-scholar="fetched">December 2026</span>.</p>
 
     <h2>Research interests</h2>
     <ul class="chips">
@@ -280,6 +280,13 @@
         <svg aria-hidden="true"><use href="#i-search"/></svg>
         <span class="sr-only">Search publications</span>
         <input id="pub-search" type="search" placeholder="Search title, author, journal or year" autocomplete="off">
+      </label>
+      <label class="sort">
+        <span class="sr-only">Sort publications</span>
+        <select id="pub-sort">
+          <option value="year">Newest first</option>
+          <option value="cited">Most cited</option>
+        </select>
       </label>
       <div class="segmented" role="group" aria-label="Filter by authorship">
         <button type="button" data-filter="all" aria-pressed="true">All</button>

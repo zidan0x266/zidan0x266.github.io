@@ -110,7 +110,10 @@
       if (p._hay === undefined) p._hay = strip(p.title + " " + p.authors + " " + p.journal + " " + p.year).toLowerCase();
       return p._hay.indexOf(ql) !== -1;
     });
-    items.sort(function (a, b) { return (b.year - a.year) || (a._i - b._i); });
+    var byCites = sortSel && sortSel.value === "cited";
+    items.sort(byCites
+      ? function (a, b) { return (b.citedBy || 0) - (a.citedBy || 0) || (b.year - a.year) || (a._i - b._i); }
+      : function (a, b) { return (b.year - a.year) || (a._i - b._i); });
 
     if (countEl) countEl.textContent = items.length === PUBS.length
       ? PUBS.length + " publications"
@@ -119,26 +122,31 @@
     if (!items.length) { listEl.innerHTML = '<p class="empty">No publications match “' + esc(q) + '”.</p>'; return; }
 
     var html = "", year = null;
+    if (byCites) html += '<section class="year-group flat"><ol class="pub-list">';
     items.forEach(function (p) {
-      if (p.year !== year) {
+      if (!byCites && p.year !== year) {
         if (year !== null) html += "</ol></section>";
         year = p.year;
         html += '<section class="year-group"><div class="year-label">' + year + '</div><ol class="pub-list">';
       }
-      var badges = "";
+      var badges = p.preprint ? '<span class="badge alt">Preprint</span>' : "";
       if (p.coFirst) badges += '<span class="badge">Co-first</span>';
       else if (p.leadAuthor) badges += '<span class="badge">First author</span>';
       if (p.corresponding) badges += '<span class="badge">Corresponding</span>';
       html += '<li class="pub">' +
         '<div class="title"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + highlight(p.title, q) + "</a>" + badges + "</div>" +
         '<div class="authors">' + highlight(p.authors, q) + "</div>" +
-        '<div class="venue"><i>' + highlight(p.journal, q) + "</i>, " + p.year + (p.details ? ", " + p.details : "") + "</div>" +
+        '<div class="venue"><i>' + highlight(p.journal, q) + "</i>, " + p.year + (p.details ? ", " + p.details : "") +
+        (p.citedBy ? ' <a class="cites" href="' + esc(p.citedByUrl || p.url) + '" target="_blank" rel="noopener">Cited by ' + p.citedBy + "</a>" : "") +
+        "</div>" +
         "</li>";
     });
     html += "</ol></section>";
     listEl.innerHTML = html;
   }
 
+  var sortSel = document.getElementById("pub-sort");
+  if (sortSel) sortSel.addEventListener("change", renderPubs);
   if (searchEl) {
     var t;
     searchEl.addEventListener("input", function () { clearTimeout(t); t = setTimeout(renderPubs, 80); });
@@ -325,6 +333,20 @@
           submitBtn.disabled = false;
           submitBtn.textContent = "Send message";
         });
+    });
+  }
+
+  /* ---------------- Scholar metrics on the About tab ---------------- */
+  var SCHOLAR = window.SITE_SCHOLAR;
+  if (SCHOLAR) {
+    document.querySelectorAll("[data-scholar]").forEach(function (el) {
+      var k = el.getAttribute("data-scholar");
+      if (k === "fetched") {
+        var d = new Date(SCHOLAR.fetched + "T12:00:00");
+        if (!isNaN(d)) el.textContent = d.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      } else if (SCHOLAR[k] != null) {
+        el.textContent = Number(SCHOLAR[k]).toLocaleString("en-US");
+      }
     });
   }
 
