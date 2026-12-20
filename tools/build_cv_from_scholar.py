@@ -10,7 +10,8 @@ Writes (in the Awesome-CV folder next to this repo):
   resume/stats.tex          \\npubs, \\nfirst, \\ncoauth, \\ncitations, \\hindex for the résumé summary
 and builds with xelatex:
   Awesome/cv.pdf, Awesome/resume.pdf                       (complete, for sending yourself)
-  assets/Zidan_Zhang_CV.pdf, assets/Zidan_Zhang_Resume.pdf (public: no phone, no referees)
+  assets/Zidan_Zhang_CV.pdf                                (public CV: no phone, no referees)
+The résumé is only built locally; it is never copied into the website.
 Pass --no-pdf to only write the .tex files.
 """
 import html
@@ -201,7 +202,6 @@ def main():
     compile_pdf("cv.tex", False, AWESOME / "cv.pdf")
     compile_pdf("resume.tex", False, AWESOME / "resume.pdf")
     compile_pdf("cv.tex", True, ROOT / "assets" / "Zidan_Zhang_CV.pdf")
-    compile_pdf("resume.tex", True, ROOT / "assets" / "Zidan_Zhang_Resume.pdf")
 
 
 if __name__ == "__main__":
