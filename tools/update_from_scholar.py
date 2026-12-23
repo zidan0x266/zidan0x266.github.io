@@ -268,6 +268,37 @@ def build():
             "summary": summaries.get(doi.lower(), ""),
         })
 
+    # Accepted papers Scholar does not list as published yet. They go first (they are the newest),
+    # and a preprint of one is dropped below like any preprint of a published paper.
+    accepted = []
+    for a in ov.get("accepted", {}).get("papers", []):
+        same = [r for r in rows if similar(r["title"], a["title"]) > 0.85]
+        if any(r["venue"] and "rxiv" not in r["venue"].lower() for r in same):
+            print(f"  ! Scholar now lists this accepted paper as published; delete it under 'accepted' "
+                  f"(and any preprint DOI forced for it under 'doi') in tools/scholar_overrides.json: {a['title'][:70]}")
+            continue
+        doi = a.get("doi", "")
+        a_roles = a.get("roles") or roles.get(doi.lower(), [])
+        cited = max(same, key=lambda r: r["citedBy"], default=None)   # Scholar's preprint entry, if any
+        accepted.append({
+            "title": a["title"],
+            "authors": ", ".join(f"<b>{esc(n)}</b>" if n == a["me"] else esc(n) for n in a["authors"]),
+            "journal": esc(a["journal"]),
+            "year": a["year"],
+            "details": esc(a.get("details", "")),
+            "url": f"https://doi.org/{doi}" if doi else "",
+            "doi": doi,
+            "citedBy": cited["citedBy"] if cited else 0,
+            "citedByUrl": cited["citedByUrl"] if cited else "",
+            "preprint": False,
+            "leadAuthor": a["authors"][0] == a["me"],
+            "coFirst": "coFirst" in a_roles,
+            "corresponding": "corresponding" in a_roles,
+            "summary": summaries.get(doi.lower(), "") if doi else "",
+        })
+        print(f"  + accepted ({a['journal']}, {a['year']}): {a['title'][:80]}")
+    pubs = accepted + pubs
+
     # Preprints that also appear as a published paper are duplicates.
     final = []
     for p in pubs:
@@ -276,36 +307,6 @@ def build():
             continue
         p["first"] = p["leadAuthor"] or p["coFirst"] or p["corresponding"]
         final.append(p)
-
-    # Accepted papers Scholar does not list yet go first (they are the newest).
-    accepted = []
-    for a in ov.get("accepted", {}).get("papers", []):
-        if any(similar(r["title"], a["title"]) > 0.85 for r in rows):
-            print(f"  ! Scholar now lists this accepted paper; delete it under 'accepted' in "
-                  f"tools/scholar_overrides.json: {a['title'][:70]}")
-            continue
-        doi = a.get("doi", "")
-        a_roles = a.get("roles") or roles.get(doi.lower(), [])
-        p = {
-            "title": a["title"],
-            "authors": ", ".join(f"<b>{esc(n)}</b>" if n == a["me"] else esc(n) for n in a["authors"]),
-            "journal": esc(a["journal"]),
-            "year": a["year"],
-            "details": esc(a.get("details", "")),
-            "url": f"https://doi.org/{doi}" if doi else "",
-            "doi": doi,
-            "citedBy": 0,
-            "citedByUrl": "",
-            "preprint": False,
-            "leadAuthor": a["authors"][0] == a["me"],
-            "coFirst": "coFirst" in a_roles,
-            "corresponding": "corresponding" in a_roles,
-            "summary": summaries.get(doi.lower(), "") if doi else "",
-        }
-        p["first"] = p["leadAuthor"] or p["coFirst"] or p["corresponding"]
-        accepted.append(p)
-        print(f"  + accepted, not on Scholar yet: {a['title'][:80]}")
-    final = accepted + final
 
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     OUT.write_text(
