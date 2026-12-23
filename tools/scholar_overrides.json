@@ -32,6 +32,21 @@
     "10.1021/acs.macromol.5c01715": "Coarse-grained simulations compare monodisperse end-linked networks with polydisperse polymerized ones. In both, fracture starts at the strands with the highest geodesic edge betweenness centrality, whatever their length. The classical affine and Lake–Thomas models work for monodisperse networks once topology is resolved, but fail for polydisperse ones."
   },
 
+  "accepted": {
+    "_help": "Accepted papers that Scholar does not list yet; they are added at the top of the list. Once Scholar lists a paper with the same title, the updater uses Scholar's entry and tells you to delete it here. Fields: title, authors (list), me (your name as written in authors), journal, year, details, and optionally doi (adds the link) and roles (coFirst / corresponding).",
+    "papers": [
+      {
+        "title": "Hydration Controls the Influence of Network Heterogeneity on Ion Transport in PEG-Based Membranes",
+        "authors": ["Jose Castro", "Dina Kussainova", "Zidan Zhang", "Candace Schwartz", "Muhammad Annas", "Rafael Verduzco", "Venkat Ganesan", "Amanda Marciel"],
+        "me": "Zidan Zhang",
+        "journal": "Macromolecules",
+        "year": 2027,
+        "details": "ASAP",
+        "doi": ""
+      }
+    ]
+  },
+
   "exclude_authors": [
     "Jing Li"
   ],

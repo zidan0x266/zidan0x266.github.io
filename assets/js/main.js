@@ -110,7 +110,8 @@
       if (p.corresponding) badges += '<span class="badge">Corresponding</span>';
     }
     return '<li class="pub">' +
-      '<div class="title"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + highlight(p.title, q) + "</a>" + badges + "</div>" +
+      '<div class="title">' + (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + highlight(p.title, q) + "</a>"
+                                     : highlight(p.title, q)) + badges + "</div>" +
       '<div class="authors">' + highlight(p.authors, q) + "</div>" +
       '<div class="venue"><i>' + highlight(p.journal, q) + "</i>, " + p.year + (p.details ? ", " + p.details : "") +
       (p.citedBy ? ' <a class="cites" href="' + esc(p.citedByUrl || p.url) + '" target="_blank" rel="noopener">Cited by ' + p.citedBy + "</a>" : "") +

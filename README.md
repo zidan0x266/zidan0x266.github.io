@@ -23,6 +23,9 @@ Plain HTML, CSS and JavaScript: no build step, no Jekyll.
   `data/publications.js` (and `tools/crossref-cache.json`). The script prints what it left out and why.
 - **Corrections** (a co-first or corresponding mark, a wrong DOI, a paper or co-author to exclude):
   edit `tools/scholar_overrides.json` and run the script again.
+- **Accepted papers Scholar doesn't list yet:** add them under `accepted` in `tools/scholar_overrides.json`
+  (add `doi` once it exists to link the title). When Scholar lists the paper, the updater uses Scholar's entry
+  and tells you to delete the hand-added one.
 - **Latest publications** (About tab): shows the two newest first-author papers automatically. Their short
   introductions live under `summary` in `tools/scholar_overrides.json`; the updater warns when one is missing.
 - **CV and résumé PDFs:** after updating from Scholar, run `python3 tools/build_cv_from_scholar.py`. It rewrites

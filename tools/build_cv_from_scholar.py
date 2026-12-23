@@ -103,8 +103,11 @@ def entry(p, compact=False):
         authors = ", ".join(mark_me(n, p) for n in short) + (", et al." if len(names) > keep else "")
     else:
         authors = join_names([mark_me(n, p) for n in names])
-    venue = r"\href{%s}{\textit{\color{UT Austin} %s}}" % (p["url"].replace("%", r"\%").replace("#", r"\#"),
-                                                          tex(p["journal"]))
+    if p["url"]:
+        venue = r"\href{%s}{\textit{\color{UT Austin} %s}}" % (p["url"].replace("%", r"\%").replace("#", r"\#"),
+                                                              tex(p["journal"]))
+    else:  # accepted, no DOI yet
+        venue = r"\textit{%s}" % tex(p["journal"])
     bits = [venue, str(p["year"])] + ([tex(p["details"])] if p["details"] else [])
     note = []
     if p["preprint"]:
@@ -124,6 +127,7 @@ PREAMBLE = r"""\providecommand{\pubgroup}[1]{\par\vspace{1.5mm}\noindent\entryti
 \@ifundefined{pubitems}{%
 \newenvironment{pubitems}{%
   \fontsize{9pt}{1.15em}\bodyfontlight\upshape\color{text}%
+  \clubpenalty=10000 \widowpenalty=10000 % never leave one line of an entry alone at a page break
   \begin{justify}
   \begin{enumerate}[leftmargin=5ex, itemsep=ITEMSEP, topsep=0pt, parsep=0pt]
 }{%
@@ -140,7 +144,7 @@ def write_tex(pubs, scholar):
     others = [p for p in pubs if not p["first"]]
     d = date.today().isoformat()
 
-    cv = (HEADER.format(d=d) + PREAMBLE.replace("ITEMSEP", "1.5mm") + "\\cvsection{Publications}\n\n"
+    cv = (HEADER.format(d=d) + PREAMBLE.replace("ITEMSEP", "1.1mm") + "\\cvsection{Publications}\n\n"
           "\\pubgroup{First Author (including co-first (\\#) and corresponding (*) author)}\n"
           "\\begin{pubitems}\n" + "".join(entry(p) for p in first) + "\\end{pubitems}\n\n"
           "\\pubgroup{Contributed}\n"
